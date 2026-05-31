@@ -1,0 +1,30 @@
+package api
+
+func (s *Server) setupAllRoutes() {
+	s.router.Use(s.recoveryMiddleware)
+	s.router.Use(s.loggingMiddleware)
+	s.router.Use(s.corsMiddleware)
+	s.router.Use(s.rateLimitMiddleware)
+	s.router.Use(s.authMiddleware)
+
+	s.router.HandleFunc("/api/v1/query", s.handleQuery).Methods("GET", "POST")
+	s.router.HandleFunc("/api/v1/query_range", s.handleQueryRange).Methods("GET", "POST")
+	s.router.HandleFunc("/api/v1/query_instant", s.handleInstantQuery).Methods("GET", "POST")
+	s.router.HandleFunc("/api/v1/series", s.handleSeriesQuery).Methods("GET", "POST")
+	s.router.HandleFunc("/api/v1/labels", s.handleLabelNames).Methods("GET")
+	s.router.HandleFunc("/api/v1/labels/{name}/values", s.handleLabelValues).Methods("GET")
+	s.router.HandleFunc("/api/v1/metrics", s.handleMetrics).Methods("GET")
+	s.router.HandleFunc("/api/v1/write", s.handleWriteMetrics).Methods("POST")
+	s.router.HandleFunc("/api/v1/alerts", s.handleAlerts).Methods("GET")
+	s.router.HandleFunc("/api/v1/rules", s.handleRules).Methods("GET")
+	s.router.HandleFunc("/api/v1/collectors", s.handleCollectors).Methods("GET")
+	s.router.HandleFunc("/api/v1/targets", s.handleTargets).Methods("GET")
+	s.router.HandleFunc("/api/v1/alertmanagers", s.handleAlertManagerConfig).Methods("GET")
+	s.router.HandleFunc("/api/v1/status/runtimeinfo", s.handleRuntimeInfo).Methods("GET")
+	s.router.HandleFunc("/api/v1/status/buildinfo", s.handleBuildInfo).Methods("GET")
+	s.router.HandleFunc("/api/v1/status/flags", s.handleFlags).Methods("GET")
+	s.router.HandleFunc("/api/v1/admin/tsdb/delete_series", s.handleDeleteSeries).Methods("POST", "PUT")
+	s.router.HandleFunc("/api/v1/admin/tsdb/snapshot", s.handleSnapshot).Methods("POST")
+	s.router.HandleFunc("/health", s.handleHealth).Methods("GET")
+	s.router.HandleFunc("/ready", s.handleReady).Methods("GET")
+}
